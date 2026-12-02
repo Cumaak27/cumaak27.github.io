@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuma Aksoy – Yazılım Mühendisliği & Blokzincir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2ef; --surface:#fbfdfb; --ink:#14211d; --muted:#51615b; --line:#c9d4ce;
+  --accent:#2a3fdc; --ok:#13795b; --bad:#c2322b; --on-accent:#fff;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1411; --surface:#141d19; --ink:#e4ede8; --muted:#9bb0a7; --line:#27362f;
+    --accent:#8fa0ff; --ok:#4cd4a4; --bad:#ff7a70; --on-accent:#0d1411; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1411; --surface:#141d19; --ink:#e4ede8; --muted:#9bb0a7; --line:#27362f;
+  --accent:#8fa0ff; --ok:#4cd4a4; --bad:#ff7a70; --on-accent:#0d1411; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;font-size:1.05rem}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;gap:1.25rem;flex-wrap:wrap;padding:1.25rem 0;font-size:.95rem}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--ink)}
+h1{font-size:clamp(2.8rem,9vw,6.2rem);line-height:.95;margin:2.5rem 0 1rem;letter-spacing:-.03em;font-weight:800}
+.lead{font-size:clamp(1.15rem,2.5vw,1.45rem);max-width:34rem;color:var(--muted);margin:0 0 2rem}
+h2{font-size:1.9rem;letter-spacing:-.02em;margin:0 0 1rem}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+p{max-width:40rem}
+/* chain */
+.demo{margin:2.5rem 0 1rem}
+.demo h2{font-size:1.2rem;margin-bottom:.25rem}
+.demo small{color:var(--muted);display:block;margin-bottom:1rem;max-width:40rem}
+.chain{display:flex;gap:0;overflow-x:auto;padding:.5rem 0 1rem;align-items:stretch}
+.blk{flex:0 0 250px;background:var(--surface);border:2px solid var(--ok);border-radius:6px;padding:.8rem;position:relative;margin-right:28px;transition:border-color .2s}
+.blk::after{content:"";position:absolute;right:-30px;top:50%;width:28px;height:2px;background:var(--line)}
+.blk:last-child{margin-right:0}.blk:last-child::after{display:none}
+.blk.bad{border-color:var(--bad)}
+.blk b{display:flex;justify-content:space-between;font-size:.9rem}
+.blk .st{color:var(--ok)}.blk.bad .st{color:var(--bad)}
+.blk input{width:100%;margin:.5rem 0;padding:.45rem .5rem;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;font-size:.95rem}
+.hx{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.72rem;color:var(--muted);word-break:break-all;margin:.15rem 0}
+.hx span{color:var(--ink)}
+.row{display:flex;gap:.6rem;flex-wrap:wrap}
+button,.btn{font:inherit;font-weight:600;padding:.6rem 1.1rem;border-radius:4px;border:2px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer;text-decoration:none;display:inline-block}
+button.alt{background:transparent;color:var(--accent)}
+button:disabled{opacity:.5;cursor:wait}
+/* sections */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1.5rem}
+.skill{border-left:4px solid var(--accent);padding:.2rem 0 .2rem 1rem}
+.skill strong{font-size:1.6rem;display:block;letter-spacing:-.02em}
+.skill span{color:var(--muted);font-size:.95rem}
+.topics{padding:0;list-style:none;display:grid;gap:.9rem;max-width:40rem}
+.topics li{padding-bottom:.9rem;border-bottom:1px solid var(--line)}
+.topics strong{display:block}
+.topics span{color:var(--muted)}
+.edu{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;max-width:40rem}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Ana menü">
+  <a href="#hakkimda">Hakkımda</a><a href="#beceriler">Beceriler</a><a href="#arastirma">Araştırma</a><a href="#egitim">Eğitim</a><a href="#iletisim">İletişim</a>
+</nav>
+
+<header>
+  <h1>Cuma Aksoy</h1>
+  <p class="lead">İnönü Üniversitesi’nde yazılım mühendisliği okuyorum. Blokzincirin nasıl çalıştığını araştırıyor, C, C++ ve Java ile kod yazıyorum.</p>
+  <div class="row"><a class="btn" href="#arastirma">Araştırmalarıma bak</a></div>
+
+  <div class="demo" id="demo">
+    <h2>Kendin dene: küçük bir zincir</h2>
+    <small>Bir bloktaki veriyi değiştir. O blok ve sonrakiler geçersiz olur, çünkü her blok bir öncekinin özetini (hash) taşır. Veriyi eski haline getirirsen zincir yeniden geçerli olur.</small>
+    <div class="chain" id="chain" aria-live="polite"></div>
+    <div class="row">
+      <button id="add">Blok ekle</button>
+    </div>
+  </div>
+</header>
+
+<section id="hakkimda">
+  <h2>Hakkımda</h2>
+  <p>İnönü Üniversitesi Yazılım Mühendisliği 2. sınıf öğrencisiyim. Blokzincir teknolojileri üzerine araştırmalar yapıyorum. Hackathonlarda ekiple üretmeyi ve yeni şeyler öğrenmeyi seviyorum.</p>
+</section>
+
+<section id="beceriler">
+  <h2>Beceriler</h2>
+  <div class="skills">
+    <div class="skill"><strong>C</strong><span>Sistem programlama temelleri</span></div>
+    <div class="skill"><strong>C++</strong><span>Nesne yönelimli programlama</span></div>
+    <div class="skill"><strong>Java</strong><span>Nesne yönelimli uygulamalar</span></div>
+  </div>
+</section>
+
+<section id="arastirma">
+  <h2>Araştırma alanlarım</h2>
+  <ul class="topics">
+    <li><strong>Blokzincir mimarisi</strong><span>Blokların nasıl bağlandığı, özet fonksiyonları ve zincirin bütünlüğü.</span></li>
+    <li><strong>Mutabakat mekanizmaları</strong><span>Ağdaki düğümlerin hangi zincirde anlaştığı. Yukarıdaki demo basit bir iş ispatı (proof of work) kullanır.</span></li>
+    <li><strong>Dağıtık sistemler ve güvenlik</strong><span>Merkezi bir otorite olmadan veriyi güvende tutma yöntemleri.</span></li>
+  </ul>
+</section>
+
+<section id="egitim">
+  <h2>Eğitim</h2>
+  <div class="edu"><div><strong>İnönü Üniversitesi</strong><br>Yazılım Mühendisliği (Lisans)</div><div>2. sınıf, devam ediyor</div></div>
+</section>
+
+<section id="iletisim">
+  <h2>İletişim</h2>
+  <p>Hackathon, ekip arkadaşlığı veya blokzincir sohbeti için yaz.</p>
+  <a class="btn" href="mailto:aksoycuma60@gmail.com">aksoycuma60@gmail.com</a>
+</section>
+<footer>© <span id="y"></span> Cuma Aksoy</footer>
+</div>
+
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+function h(s){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
+h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+return (4294967296*(2097151&h2)+(h1>>>0)).toString(16).padStart(14,'0')}
+const PRE='00';
+const calc=b=>h(b.i+'|'+b.prev+'|'+b.data+'|'+b.nonce);
+const chain=[],el=document.getElementById('chain');
+function mine(b){b.nonce=0;while(!calc(b).startsWith(PRE))b.nonce++;b.hash=calc(b)}
+function addBlock(data){
+  const prev=chain.length?chain[chain.length-1].hash:'0'.repeat(14);
+  const b={i:chain.length+1,data,prev,nonce:0,hash:''};mine(b);chain.push(b);
+  const d=document.createElement('div');d.className='blk';
+  d.innerHTML='<b>Blok '+b.i+'<span class="st"></span></b><input aria-label="Blok '+b.i+' verisi"><div class="hx">önceki: <span class="p"></span></div><div class="hx">nonce: <span class="n"></span></div><div class="hx">hash: <span class="h"></span></div>';
+  const inp=d.querySelector('input');inp.value=data;
+  inp.addEventListener('input',()=>{b.data=inp.value;paint()});
+  b.el=d;el.appendChild(d);paint();el.scrollLeft=el.scrollWidth;
+}
+function paint(){
+  let ok=true;
+  chain.forEach((b,k)=>{
+    const prev=k?chain[k-1].hash:'0'.repeat(14);
+    if(b.prev!==prev||calc(b)!==b.hash||!b.hash.startsWith(PRE))ok=false;
+    b.el.classList.toggle('bad',!ok);
+    b.el.querySelector('.st').textContent=ok?'geçerli':'geçersiz';
+    b.el.querySelector('.p').textContent=b.prev;
+    b.el.querySelector('.n').textContent=b.nonce;
+    b.el.querySelector('.h').textContent=b.hash;
+  });
+}
+function remine(){
+  chain.forEach((b,k)=>{b.prev=k?chain[k-1].hash:'0'.repeat(14);mine(b)});paint();
+}
+['Merhaba blokzincir','Cuma → Ali: 5','Hackathon 2026'].forEach(addBlock);
+document.getElementById('add').onclick=()=>addBlock('Yeni veri');
+</script>
+</body>
+</html>
